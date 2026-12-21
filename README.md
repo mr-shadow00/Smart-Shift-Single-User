@@ -22,19 +22,27 @@ It is built for a single user: there is one profile and one password, and all da
 
 ## Screenshots
 
+### Computer
+
 | Calendar | Summary |
 | :---: | :---: |
-| ![Calendar with shifts](docs/screenshots/calendar.png) | ![Summary of shifts and hours](docs/screenshots/summary.png) |
+| ![Calendar with the day panel on the right](docs/screenshots/calendar.png) | ![Summary of shifts and hours](docs/screenshots/summary.png) |
 
 | Shift types | Login |
 | :---: | :---: |
 | ![Shift types](docs/screenshots/shifts.png) | ![Login](docs/screenshots/login.png) |
+
+### Phone
+
+<img src="docs/screenshots/phone.png" alt="Calendar and day details on a phone" width="320">
 
 > The screenshots show invented sample data created for this documentation.
 
 ## Features
 
 - Month and week views of your calendar.
+- A dark blue, frosted-glass design. On a computer the selected day is shown beside the calendar; on a phone it is shown below it. Today is selected when you open the app.
+- A greeting with your first name and today's shift.
 - Your own shift types, each with a name, start and end time and a colour. A shift type can be marked as a day off.
 - Put a shift on any day, and see it as a coloured label on the calendar.
 - Day notes with text and photos.

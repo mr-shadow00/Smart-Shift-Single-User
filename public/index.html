@@ -7,7 +7,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<meta name="theme-color" content="#6366f1">
+<meta name="theme-color" content="#0f131c">
 <!-- iOS "Add to Home Screen" support -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -494,6 +494,154 @@ input[type=time]::-webkit-date-and-time-value{text-align:center;margin:0}
 input,input[type=time],input[type=number],input[type=text],input[type=password],select,textarea,.daynote-wrap textarea{font-size:16px}
 }
 </style>
+<style id="redesign">
+:root{color-scheme:dark;--bg:#161b26;--surface:#2a3242;--surface2:#272e3d;--surface3:#343d50;--text:#f4f6fa;--text2:#a3adc0;--text3:#737e94;--accent:#1e90f2;--accent2:#16385f;--accent-text:#cfe6ff;--red:#ff7369;--red-bg:#3a242a;--border:rgba(255,255,255,.07);--border-solid:#353e51;--modal-bg:rgba(8,11,17,.7);--glass:#222938;--glass-strong:#252d3d;--glass-border:rgba(255,255,255,.07);--glass-shadow:0 18px 50px rgba(0,0,0,.35);--cal-other:#1f2532;--cal-other-text:#596379}
+body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(ellipse at 50% 115%,#1668b8,transparent 55%),var(--bg);background-attachment:fixed}
+.greet h1{font-size:26px;font-weight:600;letter-spacing:-.6px}.greet p{color:var(--text2);margin-top:3px;font-size:13px}
+.greet{margin-bottom:18px}
+#panel-cal .cal-month{font-size:20px;font-weight:600}
+.cal-wrap,.week-wrap{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
+.dow{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500}
+.cal-grid,.week-grid{gap:7px}
+#panel-cal .cal-cell,#panel-cal .week-cell{background:#2a3242;border:1px solid var(--border);border-radius:12px;align-items:stretch;justify-content:space-between;padding:8px;gap:4px}
+#panel-cal .cal-cell.other{background:#252c3a;opacity:.5}
+#panel-cal .today{background:linear-gradient(165deg,#1e90f2,#2a3a55 90%)}
+#panel-cal .sel{box-shadow:inset 0 0 0 2px var(--accent);border-color:transparent}
+#panel-cal .dn,#panel-cal .wdn{color:var(--text)!important;background:none;width:auto;height:auto;font-size:17px;font-weight:500;align-self:flex-start;margin:0}
+#panel-cal .pills,#panel-cal .week-pills{display:flex;flex-direction:column;gap:3px;width:100%}
+#panel-cal .pill,#panel-cal .week-pill{background:none;border-radius:0;border-left:3px solid var(--c);color:#dce2ee;text-align:left;padding:0 0 0 5px;font-weight:500;box-shadow:none;width:100%}
+.cal-head .view-toggle,.nav-pill,.today-pill{background:#2a3242}
+.inline-panel{margin:0 0 14px}.panel-caret{display:none}
+.card{background:#222938}
+@media(max-width:639px){
+ .main{padding:calc(76px + var(--safe-t)) 12px calc(100px + var(--safe-b))}
+ .greet h1{font-size:22px}
+ .cal-grid,.week-grid{gap:4px}
+ #panel-cal .cal-cell,#panel-cal .week-cell{min-height:0;aspect-ratio:1;padding:3px;border-radius:9px;gap:0;overflow:hidden}
+ #panel-cal .dn,#panel-cal .wdn{font-size:13px}
+ #panel-cal .pill,#panel-cal .week-pill{border:0;padding:0;font-size:8px;line-height:1.2;text-align:center}
+ #panel-cal .pill::before,#panel-cal .week-pill::before{content:'';display:block;height:4px;border-radius:99px;background:var(--c);margin:0 2px 1px}
+ #panel-cal .cell-note{top:5px;right:3px}
+ #side{margin-top:22px}
+}
+@media(min-width:640px){#side{margin-top:20px}#panel-cal .cal-cell{min-height:100px}}
+@media(min-width:1024px){
+ .app{margin:24px auto;width:calc(100% - 48px);max-width:1360px;min-height:calc(100vh - 48px);background:#1d2330;border:1px solid var(--border);border-radius:22px;box-shadow:var(--glass-shadow)}
+ .topbar{position:absolute;top:24px;bottom:24px;left:max(24px,calc((100% - 1360px)/2));right:auto;transform:none;width:80px;height:auto;max-width:none;flex-direction:column;justify-content:flex-start;padding:24px 0;background:none;border:0;box-shadow:none;backdrop-filter:none;margin:0}
+ .logo{position:static}.logo-name{display:none}
+ .topbar-center{margin:auto 0}
+ .desktop-nav{flex-direction:column;gap:10px;background:none}
+ .d-nav-btn{width:44px;height:44px;padding:0;font-size:0;display:flex;align-items:center;justify-content:center;background:#2a3242}
+ .d-nav-btn.active{background:var(--accent)}
+ .d-nav-btn .ni,.d-nav-btn.active .ni{width:19px;height:19px;stroke:#fff}
+ .sync-pill{position:static;padding:8px;background:none;border:0}.sync-text{display:none}
+ .main{max-width:none;margin:0;padding:28px 28px 28px 80px}
+ #panel-cal.active{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:22px;align-content:start}
+ #panel-cal>.greet{grid-column:1/-1}
+ #panel-cal>.cal-head,#view-month,#view-week{grid-column:2}
+ #side{grid-column:1;grid-row:2/span 2;margin:0;border-right:1px solid var(--border);padding-right:20px}
+ #panel-shifts,#panel-summary,#panel-profile{max-width:820px;margin:0 auto}
+}
+#panel-cal .x-btn{display:none}
+</style>
+<style id="glass">
+:root{--bg:#0f131c;--surface:rgba(255,255,255,.12);--surface2:rgba(255,255,255,.07);--surface3:rgba(255,255,255,.13);--text:#f4f6fa;--text2:#a9b4c8;--text3:#7a869e;--accent:#1e90f2;--accent2:rgba(30,144,242,.2);--accent-text:#cfe6ff;--border:rgba(255,255,255,.13);--border-solid:rgba(255,255,255,.16);--glass:rgba(220,235,255,.07);--glass-strong:rgba(220,235,255,.08);--glass-border:rgba(255,255,255,.16);--cal-other:transparent}
+body{background:radial-gradient(ellipse 70% 45% at 100% 0%,rgba(30,132,235,.7),transparent 70%),radial-gradient(ellipse 60% 40% at 0% 38%,rgba(30,80,175,.6),transparent 70%),radial-gradient(ellipse 80% 45% at 70% 100%,rgba(22,104,184,.55),transparent 70%),#0f131c;background-attachment:fixed}
+.cal-wrap,.week-wrap,.inline-panel,.card,.topbar,.bottom-nav{background:linear-gradient(150deg,rgba(220,235,255,.11),rgba(220,235,255,.04))!important;border:1px solid var(--glass-border)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 40px rgba(0,0,0,.3)!important;backdrop-filter:blur(26px) saturate(150%)!important;-webkit-backdrop-filter:blur(26px) saturate(150%)!important}
+.cal-wrap,.week-wrap,.inline-panel,.card{border-radius:24px}
+.cal-wrap,.week-wrap{padding:12px}
+#panel-cal .cal-cell,#panel-cal .week-cell{background:rgba(220,235,255,.06);border-color:rgba(255,255,255,.12)}
+#panel-cal .cal-cell.other{background:transparent}
+#panel-cal .today{background:linear-gradient(150deg,#2a9bff,#1567c4);color:#ffffff}
+#panel-cal .today .dn,#panel-cal .today .wdn{color:#ffffff!important}
+#panel-cal .today .pill,#panel-cal .today .week-pill{color:#ffffff}
+.cal-head .view-toggle,.nav-pill,.today-pill{background:var(--glass);border:1px solid var(--glass-border)}
+.d-nav-btn{background:var(--glass)}
+.d-nav-btn.active{background:var(--accent)}
+.d-nav-btn.active .ni{stroke:#ffffff}
+.form-submit,.add-btn{background:linear-gradient(150deg,#2a9bff,#1873d6);color:#ffffff}
+select option{background:#222938}
+@media(min-width:1024px){
+ .app{background:none;border:0;box-shadow:none}
+ .topbar{border-radius:40px}
+ .main{padding-left:104px}
+ #panel-cal.active{grid-template-columns:minmax(0,1fr) 320px}
+ #panel-cal>.cal-head,#view-month,#view-week{grid-column:1}
+ #side{grid-column:2;border:0;padding:0}
+}
+</style>
+<style>
+@media(min-width:1024px){.d-nav-btn{gap:0;justify-content:center}.d-nav-btn .ni,.d-nav-btn.active .ni{width:22px;height:22px;margin:0;stroke-width:1.8}}
+@media(max-width:639px){
+ .cal-head-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:100%;gap:8px}
+ .cal-head-controls>*{height:44px;box-sizing:border-box}
+ .view-toggle,.nav-pill{display:flex;align-items:stretch;padding:4px}
+ .view-toggle .vt-btn,.nav-pill button{flex:1;width:auto;height:auto}
+}
+</style>
+<style id="smooth">
+html{scroll-behavior:smooth}
+/* glow on its own fixed layer: background-attachment:fixed stutters while scrolling on phones */
+html{background:#0f131c}
+body{background:none!important;overscroll-behavior:auto}
+body::before{content:'';position:fixed;inset:0 0 -80px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 45% at 100% 0%,rgba(30,132,235,.7),transparent 70%),radial-gradient(ellipse 60% 40% at 0% 38%,rgba(30,80,175,.6),transparent 70%),radial-gradient(ellipse 80% 45% at 70% 100%,rgba(22,104,184,.55),transparent 70%)}
+@media(max-width:639px){.cal-wrap,.week-wrap,.inline-panel,.card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<style id="align">
+@media(min-width:640px){
+ #panel-cal .pill,#panel-cal .week-pill{border:0;position:relative;padding-left:10px}
+ #panel-cal .pill::before,#panel-cal .week-pill::before{content:'';position:absolute;left:0;top:1px;bottom:1px;width:4px;border-radius:99px;background:var(--c)}
+}
+@media(max-width:639px){#panel-cal .cell-note{top:4px;right:4px;width:12px;height:12px;opacity:.7}}
+@media(min-width:1024px){
+ #panel-cal>.greet{text-align:center;padding-right:76px}
+ #panel-cal.active{grid-template-rows:auto auto auto}
+ #panel-cal>#side{grid-row:3;align-self:start}
+ #view-month,#view-week{grid-row:3}
+}
+</style>
+<style id="header-layout">
+#panel-cal>.greet{text-align:center}
+@media(max-width:639px){
+ #panel-cal .cal-head{flex-direction:row;align-items:center;gap:6px}
+ #panel-cal .cal-month{flex:none;font-size:16px;letter-spacing:0;overflow:visible}
+ #panel-cal .cal-month span{font-size:11px;margin-left:2px}
+ #panel-cal .cal-head-controls{display:flex;flex:1;width:auto;min-width:0;gap:6px;flex-wrap:nowrap}
+ #panel-cal .cal-head-controls>*{height:40px}
+ #panel-cal .view-toggle{flex:1;min-width:0}
+ #panel-cal .view-toggle .vt-btn{padding:0 4px}
+ #panel-cal .today-pill{padding:0 12px}
+ #panel-cal .nav-pill{flex:none;padding:3px;gap:0}
+ #panel-cal .nav-pill button{flex:none;width:28px}
+}
+@media(min-width:1024px){
+ #panel-cal.active{grid-template-rows:auto auto 1fr}
+ #panel-cal>.greet{grid-column:1;grid-row:1;padding:0}
+ #panel-cal>#view-month,#panel-cal>#view-week{grid-column:1;grid-row:2/span 2;align-self:start}
+ #panel-cal>.cal-head{grid-column:2;grid-row:2;flex-direction:column;align-items:stretch;gap:12px}
+ #panel-cal>#side{grid-column:2;grid-row:3}
+ #panel-cal .cal-head-controls{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+ #panel-cal .view-toggle{display:flex}
+ #panel-cal .view-toggle .vt-btn{flex:1}
+}
+</style>
+<style id="phone-toolbar">
+@media(max-width:639px){
+ #panel-cal .cal-month{box-sizing:border-box;height:40px;min-width:54px;padding:0 8px;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;font-size:14px}
+ #panel-cal .view-toggle,#panel-cal .today-pill,#panel-cal .nav-pill{box-sizing:border-box;border-radius:10px;border:1px solid var(--glass-border)}
+ #panel-cal .view-toggle .vt-btn,#panel-cal .nav-pill button{border-radius:7px}
+ #panel-cal .view-toggle{padding:3px}
+ #panel-cal .view-toggle .vt-btn{font-size:12px}
+}
+</style>
+<style id="corners">
+@media(max-width:639px){
+ /* one corner radius for the top row and the cards under it */
+ #panel-cal .cal-wrap,#panel-cal .week-wrap,#panel-cal .inline-panel,#panel-cal .cal-month,#panel-cal .view-toggle,#panel-cal .today-pill,#panel-cal .nav-pill{border-radius:14px}
+ #panel-cal .view-toggle .vt-btn,#panel-cal .nav-pill button{border-radius:10px}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -509,16 +657,16 @@ input,input[type=time],input[type=number],input[type=text],input[type=password],
   <div class="topbar-center">
     <nav class="desktop-nav">
       <button class="d-nav-btn active" onclick="go('cal')">
-        <svg class="ni" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Calendar
+        <svg class="ni" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 17.5h.01M12 17.5h.01"/></svg>Calendar
       </button>
       <button class="d-nav-btn" onclick="go('shifts')">
-        <svg class="ni" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Shifts
+        <svg class="ni" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Shifts
       </button>
       <button class="d-nav-btn" onclick="go('summary')">
-        <svg class="ni" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Summary
+        <svg class="ni" viewBox="0 0 24 24"><path d="M11 3.5a8.5 8.5 0 1 0 9.5 9.5H11z"/><path d="M15 3.5a7 7 0 0 1 5.5 5.5H15z"/></svg>Summary
       </button>
       <button class="d-nav-btn" onclick="go('profile')">
-        <svg class="ni" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile
+        <svg class="ni" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg>Profile
       </button>
     </nav>
   </div>
@@ -750,19 +898,19 @@ input,input[type=time],input[type=number],input[type=text],input[type=password],
 <!-- BOTTOM NAV (mobile) -->
 <nav class="bottom-nav">
   <button class="b-nav-btn active" onclick="go('cal')">
-    <svg class="ni" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    <svg class="ni" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 17.5h.01M12 17.5h.01"/></svg>
     <span class="b-nav-label">Calendar</span>
   </button>
   <button class="b-nav-btn" onclick="go('shifts')">
-    <svg class="ni" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <svg class="ni" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
     <span class="b-nav-label">Shifts</span>
   </button>
   <button class="b-nav-btn" onclick="go('summary')">
-    <svg class="ni" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <svg class="ni" viewBox="0 0 24 24"><path d="M11 3.5a8.5 8.5 0 1 0 9.5 9.5H11z"/><path d="M15 3.5a7 7 0 0 1 5.5 5.5H15z"/></svg>
     <span class="b-nav-label">Summary</span>
   </button>
   <button class="b-nav-btn" onclick="go('profile')">
-    <svg class="ni" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <svg class="ni" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg>
     <span class="b-nav-label">Profile</span>
   </button>
 </nav>
@@ -2019,6 +2167,81 @@ async function logoutNow(){
       document.getElementById('pw-env-note').style.display='block';
     }
   }catch(e){}
+})();
+</script>
+<script>
+// ── Redesign: greeting, side column (below the calendar on phones), agenda ──
+(function(){
+  const panel=document.getElementById('panel-cal');
+  panel.insertAdjacentHTML('afterbegin','<header class="greet"><h1 id="hello"></h1><p id="hello-sub"></p></header>');
+  const side=document.createElement('aside');side.id='side';
+  side.append(document.getElementById('inline-panel'));
+  panel.append(side);
+  const find=id=>meta.shifts.find(s=>s.id===id);
+  function paint(){
+    const now=new Date(),today=fd(now),h=now.getHours();
+    const name=((meta.user&&meta.user.name)||'').split(' ')[0];
+    document.getElementById('hello').textContent=(h<12?'Morning':h<18?'Afternoon':'Evening')+(name?', '+name:'')+'!';
+    const mine=((dateIndex[today]||{}).s||[]).map(find).filter(Boolean);
+    document.getElementById('hello-sub').textContent=mine.length?'Today: '+mine.map(s=>s.name).join(', '):'Nothing scheduled today.';
+    panel.querySelectorAll('.pill,.week-pill').forEach(el=>{if(el.style.backgroundColor){el.style.setProperty('--c',el.style.backgroundColor);el.style.background=''}});
+  }
+  const draw=rCal;
+  rCal=async function(){
+    await draw();paint();
+    if(matchMedia('(max-width:639px)').matches){
+      const d=calView==='week'?getWeekDates(cal)[0]:cal;
+      document.getElementById('cal-month').innerHTML=MN[d.getMonth()].slice(0,3).toUpperCase()+(d.getFullYear()===new Date().getFullYear()?'':`<span>${String(d.getFullYear()).slice(2)}</span>`);
+    }
+    if(panelOpen||!panel.classList.contains('active'))return;
+    const now=new Date(),today=fd(now);
+    const seen=calView==='week'?getWeekDates(cal).some(d=>fd(d)===today):today.slice(0,7)===fd(cal).slice(0,7);
+    await openPanel(seen?today:calView==='week'?fd(getWeekDates(cal)[0]):fd(cal).slice(0,7)+'-01');
+  };
+  paint();
+  matchMedia('(max-width:639px)').addEventListener('change',()=>rCal());
+})();
+</script>
+<script>
+// Eased mouse-wheel scrolling. Touch and trackpads keep their native momentum.
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let target=0,pos=0,raf=0;
+  const max=()=>document.documentElement.scrollHeight-innerHeight;
+  const inner=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollHeight>el.clientHeight+1&&/auto|scroll/.test(getComputedStyle(el).overflowY))return true}return false};
+  const stop=()=>{cancelAnimationFrame(raf);raf=0};
+  function step(){
+    pos+=(target-pos)*.14;
+    const done=Math.abs(target-pos)<.5;
+    scrollTo({top:done?target:pos,behavior:'instant'});
+    raf=done?0:requestAnimationFrame(step);
+  }
+  addEventListener('wheel',e=>{
+    const d=e.deltaMode===1?e.deltaY*40:e.deltaY;
+    if(e.ctrlKey||e.shiftKey||Math.abs(d)<50||inner(e.target))return stop();
+    e.preventDefault();
+    if(!raf){pos=target=scrollY}
+    target=Math.max(0,Math.min(max(),target+d));
+    if(!raf)raf=requestAnimationFrame(step);
+  },{passive:false});
+  ['mousedown','keydown','touchstart'].forEach(t=>addEventListener(t,stop,{passive:true}));
+})();
+</script>
+<script>
+// PC: the side menu starts and ends level with the calendar card
+(function(){
+  const bar=document.querySelector('.topbar'),wide=matchMedia('(min-width:1024px)');
+  function fit(){
+    if(!wide.matches){bar.style.top=bar.style.bottom=bar.style.height='';return}
+    const card=[...document.querySelectorAll('.cal-wrap,.week-wrap')].find(e=>e.offsetHeight);
+    if(!card)return; // other tabs keep the last size
+    const r=card.getBoundingClientRect();
+    bar.style.top=(r.top+scrollY)+'px';bar.style.bottom='auto';
+    bar.style.height=Math.max(r.height,360)+'px';
+  }
+  const watch=new ResizeObserver(fit);
+  document.querySelectorAll('.cal-wrap,.week-wrap,#panel-cal>.greet').forEach(e=>watch.observe(e));
+  addEventListener('resize',fit);
 })();
 </script>
 </body>
