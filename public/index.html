@@ -43,7 +43,7 @@ html{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100
   --elev-3:0 10px 28px rgba(15,17,23,.09),0 3px 8px rgba(15,17,23,.05);
   --ease:cubic-bezier(.25,.46,.45,.94);
   --ease-spring:cubic-bezier(.34,1.56,.64,1);
-  --r:14px;--r-sm:14px;--r-lg:14px;
+  --r:31px;--r-sm:31px;--r-lg:31px;
   --tab-h:64px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
   --cal-other:#e8eaf0;
   --cal-other-text:#b0b8c8;
@@ -130,7 +130,7 @@ button:active{transform:scale(.96)}
 .topbar-center{margin:0 auto;display:flex;align-items:center}
 
 /* ── SYNC STATUS ── */
-.sync-pill{position:absolute;right:6px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;background:var(--surface2);border:1px solid var(--border-solid);font-size:11px;font-weight:600;color:var(--text3);transition:all .3s}
+.sync-pill{position:absolute;right:6px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--r);background:var(--surface2);border:1px solid var(--border-solid);font-size:11px;font-weight:600;color:var(--text3);transition:all .3s}
 .sync-dot{width:7px;height:7px;border-radius:50%;background:var(--text3);flex-shrink:0;transition:background .3s}
 .sync-pill.online .sync-dot{background:var(--green)}
 .sync-pill.online{color:var(--green)}
@@ -155,7 +155,7 @@ button:active{transform:scale(.96)}
   position:fixed;bottom:calc(14px + var(--safe-b));left:50%;transform:translateX(-50%);
   width:calc(100% - 28px);max-width:380px;height:62px;
   background:var(--glass);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
-  border:1px solid var(--glass-border);border-radius:999px;box-shadow:var(--glass-shadow);
+  border:1px solid var(--glass-border);border-radius:var(--r);box-shadow:var(--glass-shadow);
   display:flex;align-items:center;padding:0 6px;z-index:50;
 }
 .b-nav-btn{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border:none;background:none;cursor:pointer;font-family:inherit;border-radius:999px;transition:background .15s}
@@ -212,7 +212,7 @@ button:active{transform:scale(.96)}
   width:100%;
   padding:6px 3px 4px;
   border:none;
-  border-radius:14px;
+  border-radius:var(--r);
   cursor:pointer;
   position:relative;
   transition:background .15s var(--ease),box-shadow .15s var(--ease);
@@ -272,7 +272,7 @@ button:active{transform:scale(.96)}
 .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 
 .week-cell{
-  aspect-ratio:1/1;width:100%;padding:6px 2px 4px;border:none;border-radius:14px;cursor:pointer;position:relative;
+  aspect-ratio:1/1;width:100%;padding:6px 2px 4px;border:none;border-radius:var(--r);cursor:pointer;position:relative;
   transition:background .15s var(--ease),box-shadow .15s var(--ease);font-family:inherit;color:var(--text);
   overflow:hidden;background:var(--surface2);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;
 }
@@ -503,11 +503,11 @@ body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(ellipse
 .cal-wrap,.week-wrap{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
 .dow{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500}
 .cal-grid,.week-grid{gap:7px}
-#panel-cal .cal-cell,#panel-cal .week-cell{background:#2a3242;border:1px solid var(--border);border-radius:12px;align-items:stretch;justify-content:space-between;padding:8px;gap:4px}
+#panel-cal .cal-cell,#panel-cal .week-cell{background:#2a3242;border:1px solid var(--border);border-radius:var(--r);align-items:stretch;justify-content:space-between;padding:8px;gap:4px}
 #panel-cal .cal-cell.other{background:#252c3a;opacity:.5}
 #panel-cal .today{background:linear-gradient(165deg,#1e90f2,#2a3a55 90%)}
 #panel-cal .sel{box-shadow:inset 0 0 0 2px var(--accent);border-color:transparent}
-#panel-cal .dn,#panel-cal .wdn{color:var(--text)!important;background:none;width:auto;height:auto;font-size:17px;font-weight:500;align-self:flex-start;margin:0}
+#panel-cal .dn,#panel-cal .wdn{color:var(--text);background:none;width:auto;height:auto;font-size:17px;font-weight:500;align-self:flex-start;margin:0}
 #panel-cal .pills,#panel-cal .week-pills{display:flex;flex-direction:column;gap:3px;width:100%}
 #panel-cal .pill,#panel-cal .week-pill{background:none;border-radius:0;border-left:3px solid var(--c);color:#dce2ee;text-align:left;padding:0 0 0 5px;font-weight:500;box-shadow:none;width:100%}
 .cal-head .view-toggle,.nav-pill,.today-pill{background:#2a3242}
@@ -517,7 +517,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(ellipse
  .main{padding:calc(76px + var(--safe-t)) 12px calc(100px + var(--safe-b))}
  .greet h1{font-size:22px}
  .cal-grid,.week-grid{gap:4px}
- #panel-cal .cal-cell,#panel-cal .week-cell{min-height:0;aspect-ratio:1;padding:3px;border-radius:9px;gap:0;overflow:hidden}
+ #panel-cal .cal-cell,#panel-cal .week-cell{min-height:0;aspect-ratio:1;padding:3px;border-radius:var(--r);gap:0;overflow:hidden}
  #panel-cal .dn,#panel-cal .wdn{font-size:13px}
  #panel-cal .pill,#panel-cal .week-pill{border:0;padding:0;font-size:8px;line-height:1.2;text-align:center}
  #panel-cal .pill::before,#panel-cal .week-pill::before{content:'';display:block;height:4px;border-radius:99px;background:var(--c);margin:0 2px 1px}
@@ -526,7 +526,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(ellipse
 }
 @media(min-width:640px){#side{margin-top:20px}#panel-cal .cal-cell{min-height:100px}}
 @media(min-width:1024px){
- .app{margin:24px auto;width:calc(100% - 48px);max-width:1360px;min-height:calc(100vh - 48px);background:#1d2330;border:1px solid var(--border);border-radius:22px;box-shadow:var(--glass-shadow)}
+ .app{margin:24px auto;width:calc(100% - 48px);max-width:1360px;min-height:calc(100vh - 48px);background:#1d2330;border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--glass-shadow)}
  .topbar{position:absolute;top:24px;bottom:24px;left:max(24px,calc((100% - 1360px)/2));right:auto;transform:none;width:80px;height:auto;max-width:none;flex-direction:column;justify-content:flex-start;padding:24px 0;background:none;border:0;box-shadow:none;backdrop-filter:none;margin:0}
  .logo{position:static}.logo-name{display:none}
  .topbar-center{margin:auto 0}
@@ -548,7 +548,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:radial-gradient(ellipse
 :root{--bg:#0f131c;--surface:rgba(255,255,255,.12);--surface2:rgba(255,255,255,.07);--surface3:rgba(255,255,255,.13);--text:#f4f6fa;--text2:#a9b4c8;--text3:#7a869e;--accent:#1e90f2;--accent2:rgba(30,144,242,.2);--accent-text:#cfe6ff;--border:rgba(255,255,255,.13);--border-solid:rgba(255,255,255,.16);--glass:rgba(220,235,255,.07);--glass-strong:rgba(220,235,255,.08);--glass-border:rgba(255,255,255,.16);--cal-other:transparent}
 body{background:radial-gradient(ellipse 70% 45% at 100% 0%,rgba(30,132,235,.7),transparent 70%),radial-gradient(ellipse 60% 40% at 0% 38%,rgba(30,80,175,.6),transparent 70%),radial-gradient(ellipse 80% 45% at 70% 100%,rgba(22,104,184,.55),transparent 70%),#0f131c;background-attachment:fixed}
 .cal-wrap,.week-wrap,.inline-panel,.card,.topbar,.bottom-nav{background:linear-gradient(150deg,rgba(220,235,255,.11),rgba(220,235,255,.04))!important;border:1px solid var(--glass-border)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 16px 40px rgba(0,0,0,.3)!important;backdrop-filter:blur(26px) saturate(150%)!important;-webkit-backdrop-filter:blur(26px) saturate(150%)!important}
-.cal-wrap,.week-wrap,.inline-panel,.card{border-radius:24px}
+.cal-wrap,.week-wrap,.inline-panel,.card{border-radius:var(--r)}
 .cal-wrap,.week-wrap{padding:12px}
 #panel-cal .cal-cell,#panel-cal .week-cell{background:rgba(220,235,255,.06);border-color:rgba(255,255,255,.12)}
 #panel-cal .cal-cell.other{background:transparent}
@@ -563,7 +563,7 @@ body{background:radial-gradient(ellipse 70% 45% at 100% 0%,rgba(30,132,235,.7),t
 select option{background:#222938}
 @media(min-width:1024px){
  .app{background:none;border:0;box-shadow:none}
- .topbar{border-radius:40px}
+ .topbar{border-radius:var(--r)}
  .main{padding-left:104px}
  #panel-cal.active{grid-template-columns:minmax(0,1fr) 320px}
  #panel-cal>.cal-head,#view-month,#view-week{grid-column:1}
@@ -628,9 +628,9 @@ body::before{content:'';position:fixed;inset:0 0 -80px;z-index:-1;pointer-events
 </style>
 <style id="phone-toolbar">
 @media(max-width:639px){
- #panel-cal .cal-month{box-sizing:border-box;height:40px;min-width:54px;padding:0 8px;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;font-size:14px}
- #panel-cal .view-toggle,#panel-cal .today-pill,#panel-cal .nav-pill{box-sizing:border-box;border-radius:10px;border:1px solid var(--glass-border)}
- #panel-cal .view-toggle .vt-btn,#panel-cal .nav-pill button{border-radius:7px}
+ #panel-cal .cal-month{box-sizing:border-box;height:40px;min-width:54px;padding:0 8px;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--r);font-size:14px}
+ #panel-cal .view-toggle,#panel-cal .today-pill,#panel-cal .nav-pill{box-sizing:border-box;border-radius:var(--r);border:1px solid var(--glass-border)}
+ #panel-cal .view-toggle .vt-btn,#panel-cal .nav-pill button{border-radius:var(--r)}
  #panel-cal .view-toggle{padding:3px}
  #panel-cal .view-toggle .vt-btn{font-size:12px}
 }
@@ -638,8 +638,26 @@ body::before{content:'';position:fixed;inset:0 0 -80px;z-index:-1;pointer-events
 <style id="corners">
 @media(max-width:639px){
  /* one corner radius for the top row and the cards under it */
- #panel-cal .cal-wrap,#panel-cal .week-wrap,#panel-cal .inline-panel,#panel-cal .cal-month,#panel-cal .view-toggle,#panel-cal .today-pill,#panel-cal .nav-pill{border-radius:14px}
+ #panel-cal .cal-wrap,#panel-cal .week-wrap,#panel-cal .inline-panel,#panel-cal .cal-month,#panel-cal .view-toggle,#panel-cal .today-pill,#panel-cal .nav-pill{border-radius:var(--r)}
+ #panel-cal .view-toggle .vt-btn,#panel-cal .nav-pill button{border-radius:var(--r)}
+}
+</style>
+<style id="final">
+/* date cards keep their original, tighter corners */
+#panel-cal .cal-cell,#panel-cal .week-cell{border-radius:14px}
+@media(max-width:639px){#panel-cal .cal-cell,#panel-cal .week-cell{border-radius:9px}}
+/* today: soft blue tint only, no rings or circles */
+#panel-cal .today{background:linear-gradient(150deg,rgba(30,144,242,.62),rgba(30,120,230,.34));border:1px solid var(--border)}
+#panel-cal .today .dn,#panel-cal .today .wdn{color:#fff!important;text-shadow:none;background:none;box-shadow:none}
+#panel-cal .today.sel{box-shadow:none}
+/* big cards share the date card corner; sidebar stays a pill */
+:root{--rc:28px}
+.cal-wrap,.week-wrap,.inline-panel{border-radius:var(--rc)!important}
+.topbar{border-radius:999px}
+@media(max-width:639px){
+ #panel-cal .cal-month,#panel-cal .view-toggle,#panel-cal .today-pill,#panel-cal .nav-pill{border-radius:14px!important}
  #panel-cal .view-toggle .vt-btn,#panel-cal .nav-pill button{border-radius:10px}
+ .topbar{border-radius:var(--r)}
 }
 </style>
 </head>
@@ -921,7 +939,7 @@ body::before{content:'';position:fixed;inset:0 0 -80px;z-index:-1;pointer-events
 <div class="setup-overlay" id="setup-overlay" style="display:none">
   <div class="setup-card">
     <div class="logo-mark" style="margin:0 auto 14px;width:52px;height:52px">
-      <img src="/icon.png" alt="" width="52" height="52" style="border-radius:14px">
+      <img src="/icon.png" alt="" width="52" height="52" style="border-radius:var(--r)">
     </div>
     <h2>Welcome to Shifts</h2>
     <p>Quick setup — this is just for you.</p>
@@ -1424,7 +1442,7 @@ function rMonthView(){
     // Number stays default color until a shift is added, then tints to the
     // profile color — same rule for today as for every other day. Today's
     // only distinct marker is the tinted cell background.
-    const dnStyle=shiftIds.length&&meta.user&&meta.user.color?` style="color:${meta.user.color}"`:'';
+    const dnStyle=shiftIds.some(id=>{const sh=meta.shifts.find(x=>x.id===id);return sh&&!sh.off})&&meta.user&&meta.user.color?` style="color:${meta.user.color}"`:'';
 
     let pills=shiftIds.slice(0,2).map(id=>{
       const sh=meta.shifts.find(s=>s.id===id);

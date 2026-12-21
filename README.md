@@ -26,7 +26,7 @@ It is built for a single user: there is one profile and one password, and all da
 
 | Calendar | Summary |
 | :---: | :---: |
-| ![Calendar with the day panel on the right](docs/screenshots/calendar.png) | ![Summary of shifts and hours](docs/screenshots/summary.png) |
+| ![Calendar view on a computer, with the selected day on the right](docs/screenshots/calendar.png) | ![Summary of shifts and hours](docs/screenshots/summary.png) |
 
 | Shift types | Login |
 | :---: | :---: |
@@ -34,15 +34,19 @@ It is built for a single user: there is one profile and one password, and all da
 
 ### Phone
 
-<img src="docs/screenshots/phone.png" alt="Calendar and day details on a phone" width="320">
+<img src="docs/screenshots/phone.png" alt="Calendar view on a phone, with the selected day below the calendar" width="320">
 
 > The screenshots show invented sample data created for this documentation.
 
 ## Features
 
 - Month and week views of your calendar.
-- A dark blue, frosted-glass design. On a computer the selected day is shown beside the calendar; on a phone it is shown below it. Today is selected when you open the app.
-- A greeting with your first name and today's shift.
+- A dark blue design with see-through cards.
+- On a computer there is an icon bar on the left, the calendar in the middle, and a column on the right with the month and week controls and the details of the selected day. On a phone everything is stacked: the controls sit above the calendar, the day details sit below it, and you move between pages with the bar at the bottom.
+- A greeting with your first name and the shift you have today. The app opens with today already selected.
+- Today is marked with a blue tint. A day that has a shift gets its number in your profile colour, and a day with a note shows a small speech bubble.
+- On a phone the month in the controls is shortened to three letters, like DEC.
+- Smooth scrolling with the mouse wheel on a computer.
 - Your own shift types, each with a name, start and end time and a colour. A shift type can be marked as a day off.
 - Put a shift on any day, and see it as a coloured label on the calendar.
 - Day notes with text and photos.
@@ -137,7 +141,7 @@ Your name, job title, colour, first day of the week and the shift types are set 
 ## Usage
 
 1. Open **Shifts** and create your shift types, for example Morning, Evening, Night and Day off.
-2. Open **Calendar**, choose a day and pick the shift you work.
+2. Open **Calendar**, tap a day and pick the shift you work. The details of the day show up on the right on a computer and under the calendar on a phone.
 3. Open a day to add a note or a photo.
 4. Open **Summary** to see your totals, and use **Export to CSV** to download them.
 5. Open **Profile** to change your details or password, download or restore a backup, and set how often automatic backups run.
