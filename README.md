@@ -76,6 +76,8 @@ flowchart LR
 ```text
 smart-shift/
 ├── server.js                  Express server, API and backups
+├── Dockerfile
+├── .dockerignore
 ├── package.json               Dependencies and start script
 ├── package-lock.json
 ├── Smart Shift compose.yml    Docker Compose file for ZimaOS / CasaOS
@@ -94,38 +96,19 @@ smart-shift/
 
 ## Installation on ZimaOS or CasaOS
 
-### 1. Copy the files to your server
+The app comes as a ready-made Docker image, `mrshadow00/smart-shift-single-user:latest`. You don't need to copy any app files to the server.
 
-Create the folder `/DATA/AppData/smart-shift` on your server and copy these items **directly into it**, not into a subfolder. The compose file mounts this folder as the application folder. The `docs` folder and the compose file do not need to be copied.
+### 1. Add the app
 
-```text
-/DATA/AppData/smart-shift/
-├── server.js            <- copy
-├── package.json         <- copy
-├── package-lock.json    <- copy
-├── public/              <- copy the whole folder
-├── node_modules/        <- created automatically on first start
-└── data/                <- created automatically
-    ├── meta.json            profile, shift types and backup settings
-    ├── auth.json            password hash
-    ├── index.json           index of days that have shifts or notes
-    ├── weeks/               one file per week
-    ├── photos/              photos attached to day notes
-    └── backups/             automatic backups
-```
+Import `Smart Shift compose.yml` as a custom app (or run `docker compose -f "Smart Shift compose.yml" up -d`). Check the settings in the file first, such as the time zone or passwords. Your data is stored in `/DATA/AppData/smart-shift/data`.
 
-### 2. Add the app
+### 2. Open it
 
-1. Open the **Custom Install** option in your ZimaOS or CasaOS dashboard.
-2. Choose **Import** and paste the contents of `Smart Shift compose.yml`.
-3. Optionally set `APP_PASSWORD`.
-4. Click **Install**.
+Open the app's port in your browser and finish the first-run setup.
 
-The first start downloads the dependencies, so it needs an internet connection and can take a minute or two. After that, open `http://<server-ip>:3300`.
+### Updating
 
-### 3. Create your password and profile
-
-If you did not set `APP_PASSWORD`, the app asks you to create a password the first time you open it. Then create your shift types and start planning.
+Use the app's check for update option, or run `docker compose -f "Smart Shift compose.yml" pull` followed by `docker compose -f "Smart Shift compose.yml" up -d`. The data folder is kept.
 
 ## Configuration
 
@@ -177,7 +160,5 @@ Open `http://localhost:3000`. Data is stored in a `data` folder inside the proje
 
 | Problem | What to check |
 | --- | --- |
-| The page does not load right after installing | The first start is downloading dependencies. Wait a minute and refresh. |
-| The app cannot find `server.js` | The files must be directly inside `/DATA/AppData/smart-shift`, not in a subfolder. |
 | A photo fails to upload | Photo uploads are limited in size and in how often they can be sent. Try a smaller photo or wait a moment. |
 | The port is already in use | Another app uses `3300`. Change the first number in the `ports` entry. |
